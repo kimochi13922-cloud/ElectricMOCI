@@ -3,6 +3,7 @@ import { toJpeg } from 'html-to-image'
 import { insertBill, getBillByMonth, updateBill, getAllBills } from './services/billsApi'
 import { MonthlyTotalUnitsChart, UserMonthlyUnitsChart } from './components/ElectricityCharts'
 import { MonthStatsComparison } from './components/MonthStatsComparison'
+import LoyKrathongAsciiBackground from './components/LoyKrathongAsciiBackground'
 import './App.css'
 
 const MONTHS = [
@@ -434,26 +435,11 @@ function App() {
 
   return (
     <div className="cosmic-app min-h-screen flex flex-col md:flex-row w-full relative">
-      <div className="galaxy-background" aria-hidden="true">
-        <div className="galaxy-starfield galaxy-starfield--far" />
-        <div className="galaxy-starfield galaxy-starfield--mid" />
-        <div className="galaxy-starfield galaxy-starfield--near" />
-        <div className="galaxy-nebula galaxy-nebula--violet" />
-        <div className="galaxy-nebula galaxy-nebula--cyan" />
-        
-        {/* Halloween Floating Elements */}
-        <div className="halloween-float icon-1">🎃</div>
-        <div className="halloween-float icon-2">👻</div>
-        <div className="halloween-float icon-3">🦇</div>
-        <div className="halloween-float icon-4">🎃</div>
-        <div className="halloween-float icon-5">👻</div>
-        <div className="halloween-float icon-6">🦇</div>
-      </div>
-
+      <LoyKrathongAsciiBackground />
       {/* Desktop Sidebar Toggle */}
       <button
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        className={`hidden md:flex fixed top-6 z-50 p-2 rounded-lg bg-gray-900/80 text-white border border-gray-700/50 hover:bg-gray-800 transition-all duration-300 backdrop-blur-md shadow-lg ${
+        className={`cosmic-sidebar-toggle hidden md:flex fixed top-6 z-50 p-2 rounded-lg text-white border border-gray-700/50 transition-all duration-300 ${
           isSidebarOpen ? 'left-[14.5rem]' : 'left-4'
         }`}
         aria-label="Toggle Sidebar"
@@ -470,11 +456,11 @@ function App() {
       </button>
 
       {/* Sidebar Navigation */}
-      <nav className={`w-full sticky top-0 md:h-screen md:self-start border-b md:border-b-0 border-gray-700/50 bg-gray-900/40 backdrop-blur-xl flex flex-col z-40 shrink-0 transition-transform duration-300 overflow-hidden ${
+      <nav className={`w-full sticky top-0 md:h-screen md:self-start border-b md:border-b-0 border-gray-700/50 flex flex-col z-40 shrink-0 transition-transform duration-300 overflow-hidden ${
         isSidebarOpen ? 'md:w-64 p-4 md:p-6 md:border-r' : 'md:w-0 p-4 md:p-0'
       } ${!isNavVisible ? '-translate-y-full md:translate-y-0' : 'translate-y-0'}`}>
         <div className="hidden md:block mb-10 text-left w-48">
-          <div className="cosmic-eyebrow">MOCI / ORBITAL</div>
+          <div className="cosmic-eyebrow">MOCI · V.ลอยกระทง</div>
           <h1 className="text-2xl font-bold text-white mt-1 leading-tight">
             ระบบคำนวณ<br/>ค่าไฟบ้าน MOCI
           </h1>
@@ -486,7 +472,7 @@ function App() {
         {/* Mobile Header */}
         <div className="md:hidden flex justify-between items-center mb-4">
           <div className="text-left">
-            <div className="cosmic-eyebrow mb-0">MOCI / ORBITAL</div>
+            <div className="cosmic-eyebrow mb-0">MOCI · V.ลอยกระทง</div>
             <h1 className="text-xl font-bold text-white">ระบบคำนวณค่าไฟบ้าน</h1>
           </div>
         </div>
@@ -497,7 +483,7 @@ function App() {
             type="button"
             className={`px-4 py-3 rounded-xl font-semibold transition-all duration-300 whitespace-nowrap text-left ${
               activeTab === 'calculator'
-                ? 'bg-orange-600 text-white shadow-[0_0_15px_rgba(255,102,0,0.4)]'
+                ? 'festival-tab-active text-white'
                 : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
             }`}
           >
@@ -508,7 +494,7 @@ function App() {
             type="button"
             className={`px-4 py-3 rounded-xl font-semibold transition-all duration-300 whitespace-nowrap text-left ${
               activeTab === 'stats'
-                ? 'bg-orange-600 text-white shadow-[0_0_15px_rgba(255,102,0,0.4)]'
+                ? 'festival-tab-active text-white'
                 : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
             }`}
           >
@@ -518,8 +504,14 @@ function App() {
       </nav>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-4 sm:p-6 md:p-10 z-10 overflow-x-hidden w-full relative">
+      <main className="festival-main flex-1 p-4 sm:p-6 md:p-10 z-10 overflow-x-hidden w-full relative">
         <div className="cosmic-container w-full max-w-3xl mx-auto flex flex-col items-center text-center">
+
+        <header className="festival-header">
+          <p className="festival-edition">เทศกาลลอยกระทง</p>
+          <h2>แสงเทียนริมสายน้ำ</h2>
+          <p>จัดการค่าไฟบ้าน MOCI ในบรรยากาศคืนลอยกระทง</p>
+        </header>
 
         {activeTab === 'calculator' ? (
           <>
@@ -580,7 +572,7 @@ function App() {
                   onChange={(e) => setBillsSum(e.target.value)}
                   placeholder="เช่น 3500"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -597,7 +589,7 @@ function App() {
                   onChange={(e) => setTotalUnits(e.target.value)}
                   placeholder="เช่น 230"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -617,7 +609,7 @@ function App() {
                   onChange={(e) => setOakMeter(e.target.value)}
                   placeholder="หน่วยไฟ"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -637,7 +629,7 @@ function App() {
                   onChange={(e) => setMixMeter(e.target.value)}
                   placeholder="หน่วยไฟ"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -657,7 +649,7 @@ function App() {
                   onChange={(e) => setIceMeter(e.target.value)}
                   placeholder="หน่วยไฟ"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -677,7 +669,7 @@ function App() {
                   onChange={(e) => setCdMeter(e.target.value)}
                   placeholder="หน่วยไฟ"
                   className="px-4 py-2.5 rounded-lg border border-gray-300 text-sm
-                             focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all"
+                             focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
               </div>
 
@@ -704,7 +696,7 @@ function App() {
                       type="button"
                       onClick={handleExportJpg}
                       disabled={exporting}
-                      className="px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer disabled:opacity-50 border border-orange-200/60"
+                      className="px-3.5 py-1.5 rounded-xl bg-amber-200/10 hover:bg-amber-200/20 text-amber-200 font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer disabled:opacity-50 border border-amber-200/40"
                     >
                       <span>📷</span> {exporting ? 'กำลังบันทึกภาพ...' : 'ส่งออกเป็นภาพ JPG'}
                     </button>
@@ -712,7 +704,7 @@ function App() {
                   <h2 className="text-xl font-bold text-gray-800 mb-4">
                     สรุปยอดค่าไฟประจำเดือน{result ? ` ${result.month}` : ''}
                   </h2>
-                  <h3 className="text-lg font-semibold text-orange-600 mb-1">
+                  <h3 className="text-lg font-semibold text-amber-600 mb-1">
                     ค่าไฟรวมทั้งบ้าน : {result ? `${result.billsSum.toLocaleString()} บาท` : '-'}
                   </h3>
                   <h3 className="text-base font-semibold text-gray-600 mt-4 mb-2">แยกตามมิเตอร์</h3>

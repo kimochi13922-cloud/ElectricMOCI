@@ -103,8 +103,8 @@ export function MonthlyTotalUnitsChart({ refreshTrigger }) {
         label: 'จำนวนหน่วยรวม (Units)',
         data: filteredBills.map((b) => b.total_units || 0),
         fill: true,
-        backgroundColor: 'rgba(255, 102, 0, 0.2)',
-        borderColor: '#ff6600',
+        backgroundColor: 'rgba(192, 142, 58, 0.2)',
+        borderColor: '#c08e3a',
         borderWidth: 3,
         tension: 0,
         pointBackgroundColor: '#ff6600',
@@ -146,14 +146,14 @@ export function MonthlyTotalUnitsChart({ refreshTrigger }) {
   return (
     <div className="p-4 w-full h-full">
       <div className="flex flex-wrap items-center justify-end gap-3 mb-4">
-        <h3 className="text-lg font-bold text-orange-300 flex items-center gap-2 hidden">
+        <h3 className="text-lg font-bold text-amber-300 flex items-center gap-2 hidden">
           <span></span> 📈สรุปจำนวนหน่วยไฟฟ้ารวมทุกเดือน
         </h3>
         <select
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
           className="px-3 py-1.5 rounded-lg border border-gray-700 bg-gray-800 text-white text-sm font-medium
-                     shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent cursor-pointer"
+                     shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent cursor-pointer"
         >
           {CHART_YEARS.map((y) => (
             <option key={y.value} value={y.value}>
@@ -254,8 +254,8 @@ export function UserMonthlyUnitsChart({ refreshTrigger }) {
       {
         label: 'โอ๊ค',
         data: oakSeries,
-        borderColor: '#ff6600', // Pumpkin Orange
-        backgroundColor: '#ff6600',
+        borderColor: '#c08e3a', // Lantern gold
+        backgroundColor: '#c08e3a',
         borderWidth: 2.5,
         tension: 0,
         pointRadius: 4,
@@ -263,8 +263,8 @@ export function UserMonthlyUnitsChart({ refreshTrigger }) {
       {
         label: 'มิกซ์',
         data: mixSeries,
-        borderColor: '#a855f7', // Spooky Purple
-        backgroundColor: '#a855f7',
+        borderColor: '#8b9d83', // Sage
+        backgroundColor: '#8b9d83',
         borderWidth: 2.5,
         tension: 0,
         pointRadius: 4,
@@ -272,8 +272,8 @@ export function UserMonthlyUnitsChart({ refreshTrigger }) {
       {
         label: 'ไอซ์',
         data: iceSeries,
-        borderColor: '#10b981', // Slime Green
-        backgroundColor: '#10b981',
+        borderColor: '#606c38', // Banana leaf
+        backgroundColor: '#606c38',
         borderWidth: 2.5,
         tension: 0,
         pointRadius: 4,
@@ -281,8 +281,8 @@ export function UserMonthlyUnitsChart({ refreshTrigger }) {
       {
         label: 'ซีดี',
         data: cdSeries,
-        borderColor: '#f43f5e', // Blood Red
-        backgroundColor: '#f43f5e',
+        borderColor: '#b08b6e', // Clay
+        backgroundColor: '#b08b6e',
         borderWidth: 2.5,
         tension: 0,
         pointRadius: 4,
@@ -320,14 +320,14 @@ export function UserMonthlyUnitsChart({ refreshTrigger }) {
   return (
     <div className="p-4 w-full h-full">
       <div className="flex flex-wrap items-center justify-end gap-3 mb-4">
-        <h3 className="text-lg font-bold text-orange-300 flex items-center gap-2 hidden">
+        <h3 className="text-lg font-bold text-amber-300 flex items-center gap-2 hidden">
           <span></span> 📉จำนวนหน่วยไฟฟ้าของแต่ละคนในแต่ละเดือน
         </h3>
         <select
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
           className="px-3 py-1.5 rounded-lg border border-gray-700 bg-gray-800 text-white text-sm font-medium
-                     shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent cursor-pointer"
+                     shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent cursor-pointer"
         >
           {CHART_YEARS.map((y) => (
             <option key={y.value} value={y.value}>
@@ -441,12 +441,12 @@ export function UserUnitsBreakdownChart({ resultData }) {
         <h4 className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
           <span>📊</span> กราฟวิเคราะห์รายบุคคล
         </h4>
-        <div className="flex bg-gray-100 p-0.5 rounded-lg text-xs font-medium text-gray-600">
+        <div className="flex bg-white/5 p-0.5 rounded-lg text-xs font-medium text-gray-600">
           <button
             type="button"
             onClick={() => setActiveTab('units')}
             className={`px-3 py-1 rounded-md transition-all ${
-              activeTab === 'units' ? 'bg-white text-blue-600 shadow-sm' : 'hover:text-gray-900'
+              activeTab === 'units' ? 'bg-white/10 text-cyan-200 shadow-sm' : 'hover:text-gray-900'
             }`}
           >
             หน่วยไฟฟ้า (Units)
@@ -455,7 +455,7 @@ export function UserUnitsBreakdownChart({ resultData }) {
             type="button"
             onClick={() => setActiveTab('pay')}
             className={`px-3 py-1 rounded-md transition-all ${
-              activeTab === 'pay' ? 'bg-white text-blue-600 shadow-sm' : 'hover:text-gray-900'
+              activeTab === 'pay' ? 'bg-white/10 text-cyan-200 shadow-sm' : 'hover:text-gray-900'
             }`}
           >
             ยอดชำระ (บาท)
